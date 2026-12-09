@@ -1,0 +1,23 @@
+# Smoke run on a synthetic shapes dataset, from scratch, CPU-friendly.
+#   yolo2hef-segment synth --out /tmp/shapes --task segment
+#   yolo2hef-segment run -c examples/shapes.yaml --env train
+task: segment
+device: hailo8l
+name: shapes
+model: yolov8n-seg.yaml
+data: /tmp/shapes/data.yaml
+imgsz: 160
+workdir: runs/shapes
+train:
+  epochs: 3
+  batch: 8
+  workers: 0
+  device: cpu
+  patience: 5
+  extra: {plots: false}
+quant:
+  calib_images: 64
+  calibset_size: 64
+  finetune_dataset_size: 64
+eval:
+  images: 16

@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "yolo2hef-segment"
+type: software
+authors:
+  - family-names: Asgharzadeh
+    given-names: Ehsan
+version: 0.1.0
+license: MIT
+date-released: "2026-12-09"
+repository-code: "https://github.com/eulercodes/yolo2hef-segment"
+abstract: "YOLOv8/YOLO11 instance segmentation to Hailo HEF: train, prune, ONNX, INT8 quantization, compile, with host-side mask decoding, an emulator accuracy check and a Raspberry Pi runtime. Hailo-8/8L/10H/15. Unofficial."
+keywords: [hailo, hef, yolov8, yolo11, quantization, raspberry-pi]

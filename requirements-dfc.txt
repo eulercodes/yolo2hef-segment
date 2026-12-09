@@ -1,0 +1,4 @@
+# install the hailo_dataflow_compiler wheel first; it pins numpy/scipy/protobuf/onnx/tensorflow.
+# then:  pip install --no-deps -e .   (so the package does not upgrade numpy)
+opencv-python-headless
+pyyaml

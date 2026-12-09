@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" role="img" aria-label="yolo2hef-segment: YOLO to HEF pipeline for Hailo NPUs">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#070A14"/><stop offset=".6" stop-color="#0E1627"/><stop offset="1" stop-color="#121C33"/></linearGradient>
+<linearGradient id="frame" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16213A"/><stop offset="1" stop-color="#0B1222"/></linearGradient>
+<linearGradient id="acc" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C084FC"/><stop offset="1" stop-color="#F472B6"/></linearGradient>
+<radialGradient id="glow" cx=".8" cy=".35" r=".6"><stop offset="0" stop-color="#C084FC" stop-opacity=".22"/><stop offset="1" stop-color="#C084FC" stop-opacity="0"/></radialGradient>
+<pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#8FA3C8" fill-opacity=".16"/></pattern>
+</defs>
+<rect width="1280" height="320" fill="url(#bg)"/><rect width="1280" height="320" fill="url(#dots)"/><rect width="1280" height="320" fill="url(#glow)"/>
+<path d="M760,290 H860 L890,260 H1030" fill="none" stroke="#C084FC" stroke-opacity=".28" stroke-width="2"/>
+<path d="M1220,40 V90 L1190,120 V160" fill="none" stroke="#C084FC" stroke-opacity=".28" stroke-width="2"/>
+<path d="M640,28 H720 L745,53 H810" fill="none" stroke="#C084FC" stroke-opacity=".28" stroke-width="2"/>
+<circle cx="1030" cy="260" r="4" fill="#C084FC" fill-opacity=".6"/>
+<circle cx="810" cy="53" r="4" fill="#C084FC" fill-opacity=".6"/>
+<rect x="64" y="44" width="290.0" height="26" rx="13.0" fill="#C084FC" fill-opacity=".12" stroke="#C084FC" stroke-opacity=".5"/><text x="76" y="59" font-family="'DejaVu Sans Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#C084FC">UNOFFICIAL  ·  COMMUNITY PIPELINE</text>
+<text x="64" y="144" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="78" font-weight="800" fill="#F8FAFC">yolo2hef<tspan fill="url(#acc)">-segment</tspan></text>
+<text x="66" y="190" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="26" font-weight="500" fill="#CBD5E1">Instance segmentation: train → prune → ONNX → INT8 → <tspan fill="#C084FC" font-weight="700">HEF</tspan></text>
+<text x="66" y="222" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="18" fill="#94A3B8">YOLOv8 / YOLO11 → Hailo Dataflow Compiler → Raspberry Pi runtime</text>
+<rect x="66.0" y="250" width="86.7" height="28" rx="7" fill="none" stroke="#C084FC" stroke-opacity=".55"/>
+<text x="109.3" y="267" text-anchor="middle" font-family="'DejaVu Sans Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#CBD5E1">HAILO-8</text>
+<rect x="162.7" y="250" width="40.5" height="28" rx="7" fill="none" stroke="#C084FC" stroke-opacity=".55"/>
+<text x="182.9" y="267" text-anchor="middle" font-family="'DejaVu Sans Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#CBD5E1">8L</text>
+<rect x="213.2" y="250" width="49.7" height="28" rx="7" fill="none" stroke="#C084FC" stroke-opacity=".55"/>
+<text x="238.0" y="267" text-anchor="middle" font-family="'DejaVu Sans Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#CBD5E1">10H</text>
+<rect x="272.9" y="250" width="49.7" height="28" rx="7" fill="none" stroke="#C084FC" stroke-opacity=".55"/>
+<text x="297.7" y="267" text-anchor="middle" font-family="'DejaVu Sans Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#CBD5E1">15H</text>
+<rect x="332.6" y="250" width="49.7" height="28" rx="7" fill="none" stroke="#C084FC" stroke-opacity=".55"/>
+<text x="357.5" y="267" text-anchor="middle" font-family="'DejaVu Sans Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#CBD5E1">15L</text>
+<g transform="translate(810,34)">
+<rect width="400" height="252" rx="14" fill="url(#frame)" stroke="#C084FC" stroke-opacity=".45" stroke-width="1.5"/>
+<line x1="50.0" y1="0" x2="50.0" y2="252" stroke="#fff" stroke-opacity=".035"/>
+<line x1="100.0" y1="0" x2="100.0" y2="252" stroke="#fff" stroke-opacity=".035"/>
+<line x1="150.0" y1="0" x2="150.0" y2="252" stroke="#fff" stroke-opacity=".035"/>
+<line x1="200.0" y1="0" x2="200.0" y2="252" stroke="#fff" stroke-opacity=".035"/>
+<line x1="250.0" y1="0" x2="250.0" y2="252" stroke="#fff" stroke-opacity=".035"/>
+<line x1="300.0" y1="0" x2="300.0" y2="252" stroke="#fff" stroke-opacity=".035"/>
+<line x1="350.0" y1="0" x2="350.0" y2="252" stroke="#fff" stroke-opacity=".035"/>
+<line x1="0" y1="50.4" x2="400" y2="50.4" stroke="#fff" stroke-opacity=".035"/>
+<line x1="0" y1="100.8" x2="400" y2="100.8" stroke="#fff" stroke-opacity=".035"/>
+<line x1="0" y1="151.2" x2="400" y2="151.2" stroke="#fff" stroke-opacity=".035"/>
+<line x1="0" y1="201.6" x2="400" y2="201.6" stroke="#fff" stroke-opacity=".035"/>
+<polygon points="150.8,105.8 149.8,115.4 146.6,124.4 141.5,132.6 134.7,139.3 126.6,144.4 117.5,147.6 108.0,148.7 98.5,147.6 89.4,144.4 81.3,139.3 74.5,132.6 69.4,124.4 66.2,115.4 65.2,105.8 66.2,96.3 69.4,87.3 74.5,79.1 81.3,72.3 89.4,67.2 98.5,64.1 108.0,63.0 117.5,64.1 126.6,67.2 134.7,72.3 141.5,79.1 146.6,87.3 149.8,96.3" fill="#F97316" fill-opacity=".55" stroke="#F97316" stroke-width="2.5"/>
+<rect x="59.2" y="41.0" width="95.0" height="18" rx="4" fill="#F97316"/>
+<text x="65.2" y="54.0" font-family="'DejaVu Sans Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#0A0E1A">circle 0.97</text>
+<polygon points="309.9,122.5 251.2,107.5 266.1,48.8 324.8,63.8" fill="#34D399" fill-opacity=".55" stroke="#34D399" stroke-width="2.5"/>
+<rect x="245.2" y="26.8" width="95.0" height="18" rx="4" fill="#34D399"/>
+<text x="251.2" y="39.8" font-family="'DejaVu Sans Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#0A0E1A">square 0.94</text>
+<polygon points="192.0,151.4 220.7,215.1 151.2,208.1" fill="#60A5FA" fill-opacity=".55" stroke="#60A5FA" stroke-width="2.5"/>
+<rect x="145.2" y="129.4" width="112.0" height="18" rx="4" fill="#60A5FA"/>
+<text x="151.2" y="142.4" font-family="'DejaVu Sans Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#0A0E1A">triangle 0.91</text>
+<path d="M10,32 L10,10 L32,10" fill="none" stroke="#C084FC" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M390,32 L390,10 L368,10" fill="none" stroke="#C084FC" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M10,220 L10,242 L32,242" fill="none" stroke="#C084FC" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M390,220 L390,242 L368,242" fill="none" stroke="#C084FC" stroke-width="2.5" stroke-linecap="round"/>
+</g>
+</svg>

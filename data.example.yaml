@@ -1,0 +1,7 @@
+path: /abs/path/to/dataset
+train: images/train
+val: images/val
+names:
+  0: class_a
+  1: class_b
+# labels: YOLO segmentation format (class x1 y1 x2 y2 ... normalized polygon)

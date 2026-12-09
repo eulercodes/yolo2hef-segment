@@ -1,0 +1,59 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "yolo2hef-segment"
+version = "0.1.0"
+description = "Instance segmentation pipeline for Hailo NPUs: YOLOv8/YOLO11 to HEF (train, prune, ONNX, INT8, compile, Raspberry Pi runtime)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Ehsan Asgharzadeh" }]
+keywords = ["hailo", "hef", "yolov8", "yolo11", "onnx", "quantization", "raspberry-pi", "instance segmentation"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = ["numpy", "pyyaml", "opencv-python-headless"]
+
+[project.optional-dependencies]
+train = ["ultralytics>=8.3", "torch-pruning>=1.5", "onnx>=1.16,<1.18", "onnxslim", "onnxruntime"]
+test = ["pytest", "onnx", "onnxruntime"]
+dev = ["ruff", "build", "twine"]
+
+[project.scripts]
+yolo2hef-segment = "yolo2hef_segment.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/eulercodes/yolo2hef-segment"
+Issues = "https://github.com/eulercodes/yolo2hef-segment/issues"
+Documentation = "https://github.com/eulercodes/yolo2hef-segment/tree/main/docs"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+yolo2hef_segment = ["deploy/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra -m 'not ultralytics'"
+markers = [
+  "ultralytics: needs torch + ultralytics (slow; run in the ultralytics-smoke workflow)",
+  "prune: structured-pruning smoke tests (experimental)",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E501", "E741", "B905"]

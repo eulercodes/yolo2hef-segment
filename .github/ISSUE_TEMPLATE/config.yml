@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Hailo Community (DFC / HailoRT / Model Zoo problems)
+    url: https://community.hailo.ai
+    about: Compiler and runtime bugs are handled by Hailo.

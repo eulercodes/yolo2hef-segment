@@ -1,0 +1,43 @@
+task: segment
+device: hailo8l            # hailo8 | hailo8l | hailo10h | hailo15h | hailo15l
+name: yolo_seg               # network / HEF name
+model: yolov8n-seg.pt             # yolov8* or yolo11* (.pt or .yaml)
+data: data.yaml
+imgsz: 640                 # square, multiple of 32, fixed in the HEF
+workdir: runs/exp1
+
+train:
+  epochs: 100
+  batch: 16
+  workers: 8
+  patience: 30
+  device: null             # e.g. 0, or cpu
+  extra: {}                # passed to Ultralytics train(), e.g. {plots: false}
+
+prune:
+  enabled: false           # structured channel pruning (experimental)
+  ratio: 0.3
+  round_to: 8
+  finetune_epochs: 30
+  on_failure: abort        # abort | skip
+
+nms:
+  mode: unpacked              # forced to unpacked for segmentation
+  score_th: 0.25           # compiled into the HEF when packed
+  iou_th: 0.7
+  max_per_class: 100
+
+quant:
+  calib_images: 1024
+  optimization_level: 2    # 0-4
+  compression_level: 0
+  finetune_epochs: 4
+  output_a16: false
+  compiler_optimization_max: false
+  extra_alls: []
+
+eval:
+  images: 500
+  native: true             # also evaluate the float HAR for a like-for-like delta
+  conf: 0.001
+  iou: 0.7

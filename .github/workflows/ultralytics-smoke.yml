@@ -1,0 +1,45 @@
+name: ultralytics-smoke
+
+# Real Ultralytics: train 1 epoch on a synthetic dataset, export ONNX (opset 11), and verify
+# end-node discovery on the real exported graph. Needs no Hailo software.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 5 * * 1"
+  pull_request:
+    paths:
+      - "src/yolo2hef_segment/onnx_tools.py"
+      - "src/yolo2hef_segment/train.py"
+      - "src/yolo2hef_segment/prune.py"
+      - "tests/real/**"
+      - ".github/workflows/ultralytics-smoke.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -e ".[train,test]"
+      - run: pytest -q -m "ultralytics and not prune" tests/real
+
+  prune:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    continue-on-error: true  # structured pruning is experimental
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -e ".[train,test]"
+      - run: pytest -q -m "prune" tests/real

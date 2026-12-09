@@ -1,0 +1,46 @@
+name: Bug report
+description: Something failed in a pipeline stage
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Problems inside the Hailo Dataflow Compiler / HailoRT themselves belong to Hailo (see the community forum link on the issue chooser).
+        Please report here when a stage of this pipeline misbehaves.
+  - type: dropdown
+    id: stage
+    attributes:
+      label: Stage
+      options: [train, eval_pt, prune, onnx, calib, parse, optimize, eval, compile, bundle, runtime (Raspberry Pi), docs]
+    validations:
+      required: true
+  - type: dropdown
+    id: device
+    attributes:
+      label: Target device
+      options: [hailo8, hailo8l, hailo10h, hailo15h, hailo15l]
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: Output of `yolo2hef-segment doctor --device <device>`, plus `hailortcli --version` if relevant
+    validations:
+      required: true
+  - type: textarea
+    id: config
+    attributes:
+      label: config.yaml
+      render: yaml
+  - type: textarea
+    id: logs
+    attributes:
+      label: Log / traceback
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
