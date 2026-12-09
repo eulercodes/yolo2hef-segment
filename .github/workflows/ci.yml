@@ -58,7 +58,7 @@ jobs:
       - name: deploy bundle files are packaged
         run: |
           unzip -l dist/*.whl | grep -E "deploy/(infer_hailo.py|setup_pi.sh|check_on_device.sh)"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: dist
           path: dist/
