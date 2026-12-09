@@ -4,7 +4,8 @@ from .util import log
 
 
 def _ignored(model):
-    from ultralytics.nn.modules import Segment
+    import torch
+    from ultralytics.nn.modules import C2f, Segment
     head = model.model[-1]
     ig = [head.dfl] if hasattr(head, "dfl") else []
     for n in ("cv2", "cv3", "cv4"):
@@ -12,7 +13,21 @@ def _ignored(model):
             ig += [s[-1] for s in getattr(head, n)]
     if isinstance(head, Segment):
         ig.append(head.proto.cv3.conv)
-    return ig
+    # C2f (and its subclass C3k2 in YOLO11) split cv1's output with chunk(); torch-pruning maps the
+    # channel indices through that split and the Concat layers incorrectly (IndexError: index 384 is
+    # out of bounds for dimension 0 with size 256). Keep cv1's output channels intact; the bottleneck
+    # and cv2 are still pruned.
+    ig += [m.cv1 for m in model.modules() if isinstance(m, C2f)]
+    # YOLO11 attention blocks (C2PSA) are not prunable by torch-pruning (graph tracing exhausts memory).
+    for m in model.modules():
+        if type(m).__name__ in ("C2PSA", "PSABlock", "Attention"):
+            ig += [c for c in m.modules() if isinstance(c, torch.nn.Conv2d)]
+    seen, out = set(), []
+    for m in ig:
+        if id(m) not in seen:
+            seen.add(id(m))
+            out.append(m)
+    return out
 
 
 def structured_prune(cfg, weights):

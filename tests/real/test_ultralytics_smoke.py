@@ -42,7 +42,8 @@ def test_train_export_endnodes(tmp_path, task, model, n_end):
 
 @pytest.mark.ultralytics
 @pytest.mark.prune
-@pytest.mark.parametrize("task,model", [("detect", "yolov8n.yaml"), ("segment", "yolov8n-seg.yaml")])
+@pytest.mark.parametrize("task,model", [("detect", "yolov8n.yaml"), ("segment", "yolov8n-seg.yaml"),
+                                         ("detect", "yolo11n.yaml"), ("segment", "yolo11n-seg.yaml")])
 def test_prune_keeps_head_contract(tmp_path, task, model):
     cfg, w = _cfg(tmp_path, task, model, prune=dict(enabled=True, ratio=0.2, finetune_epochs=1, round_to=8))
     for s in ("train", "prune", "onnx"):

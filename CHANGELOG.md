@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versioning: [SemVer](https://semver.org/).
 
+## [Unreleased]
+
+### Fixed
+- Structured pruning crashed with `IndexError: index 384 is out of bounds for dimension 0 with size 256` on current torch-pruning/torch. `C2f`/`C3k2` `cv1` layers and YOLO11 attention (`C2PSA`) convs are now excluded from pruning. Pruning works for YOLOv8 and YOLO11, detect and segment, and the prune smoke test now covers all four.
+
 ## [0.1.0] - 2026-12-09
 
 ### Added
