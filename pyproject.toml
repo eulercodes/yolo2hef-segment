@@ -24,7 +24,7 @@ classifiers = [
 dependencies = ["numpy", "pyyaml", "opencv-python-headless"]
 
 [project.optional-dependencies]
-train = ["ultralytics>=8.3", "torch-pruning>=1.5", "onnx>=1.16,<1.18", "onnxslim", "onnxruntime"]
+train = ["ultralytics>=8.3", "torch-pruning>=1.5", "onnx>=1.16,<1.24", "onnxslim", "onnxruntime"]
 test = ["pytest", "onnx", "onnxruntime"]
 dev = ["ruff", "build", "twine"]
 
